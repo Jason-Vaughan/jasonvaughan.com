@@ -36,6 +36,16 @@ Format: - **Name** — short description. file.js:line, file2.js:line.
 - **OpenAI Dossier** — static HTML landing page for OpenAI application. `public/openai/index.html`.
 - **a16z Cover Letter HTML** — exported cover letter document. `docs/a16z_Crypto_Events_Associate_Cover_Letter.html`.
 - **a16z Resume HTML** — exported resume document. `docs/a16z_Full_Resume_Draft.html`.
+- **Kobold Share Page** — crawler-friendly Open Graph preview and redirect page for the Kobold portfolio card. `public/share/kobold/index.html`.
+- **Infrastructure UI** — live Monad-1 hardware, model, token, and operational telemetry cards. `src/components/Infrastructure.jsx`.
+- **OpenClaw Fleet** — scalable portfolio cards for public and stealth OpenClaw agents. `src/components/OpenClawFleet.jsx`.
+- **Writing & Research** — long-form paper cards with remotely published metadata and local fallbacks. `src/components/Writing.jsx`.
+- **Portfolio Items Tests** — validates curated portfolio item fields, unique IDs, links, and modal configurations. `src/data/portfolioItems.test.js`.
+- **Featured Cards Tests** — guards featured-card links, release-version sourcing, and share artifact coverage. `src/featured-cards.test.js`.
+- **Paper Metadata Hook** — fetches and validates remote paper metadata with synchronous fallback content. `src/hooks/usePaperMetadata.js`.
+- **Resume OTP Service** — client-side work-email validation, OTP lifecycle, and recruiter telemetry helpers. `src/utils/otpService.js`.
+- **Monad Model Grouping** — normalizes telemetry and partitions resident versus installed models with legacy fallbacks. `src/utils/monadModels.js`.
+- **Monad Model Tests** — verifies model normalization, resident/installed grouping, legacy fallbacks, and UI wiring. `src/utils/monadModels.test.js`.
 
 ## Server / API
 - **Chat API** — Vercel serverless function handling Gemini API chat requests. `api/chat.js`.
@@ -56,17 +66,9 @@ Format: - **Name** — short description. file.js:line, file2.js:line.
 - **Package Lock** — exact dependency versions tree. `package-lock.json`.
 - **Package Config** — NPM scripts and dependency lists. `package.json`.
 - **Embeddings Script** — utility to generate vector embeddings for semantic search. `scripts/generate-embeddings.js`.
+- **ESLint Configuration** — JavaScript and React lint rules, project ignores, and Fast Refresh allowances. `eslint.config.js`.
 
-## TODO (auto-stubbed 2026-10-27)
+## TODO (auto-stubbed 2026-12-09)
 
-- **TBD** — touched in this session: `eslint.config.js`. <!-- describe -->
-- **TBD** — touched in this session: `public/share/kobold/index.html`. <!-- describe -->
-- **TBD** — touched in this session: `src/components/Infrastructure.jsx`. <!-- describe -->
-- **TBD** — touched in this session: `src/components/OpenClawFleet.jsx`. <!-- describe -->
-- **TBD** — touched in this session: `src/components/Writing.jsx`. <!-- describe -->
-- **TBD** — touched in this session: `src/data/portfolioItems.test.js`. <!-- describe -->
-- **TBD** — touched in this session: `src/featured-cards.test.js`. <!-- describe -->
-- **TBD** — touched in this session: `src/hooks/usePaperMetadata.js`. <!-- describe -->
-- **TBD** — touched in this session: `src/utils/otpService.js`. <!-- describe -->
-- **TBD** — touched in this session: `src/utils/monadModels.js`. <!-- describe -->
-- **TBD** — touched in this session: `src/utils/monadModels.test.js`. <!-- describe -->
+- **TBD** — touched in this session: `api/chat.test.js`. <!-- describe -->
+- **TBD** — touched in this session: `src/chat-resilience.test.js`. <!-- describe -->

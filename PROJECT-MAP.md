@@ -11,6 +11,7 @@ to file paths — this maps the layout itself.
 ## Structure
 
 - `api/` — Vercel serverless functions (contains `chat.js` for the virtual interview chatbot with Gemini embeddings).
+- `changelog.d/` — <!-- describe -->
 - `content/` — pre-generated data files (contains `embeddings.json` for semantic search).
 - `docs/` — non-app documents: resume/cover-letter files (`Resume/`), plus a legacy built `index.html` + `legacyfiles/` from the pre-GitHub-Actions docs/-folder Pages deploy.
 - `public/` — static assets served verbatim by Vite/Pages: `CNAME`, the `/notse` landing page, OG-rich `/share/<id>/` stubs + `share-images/`, `writing/`, images.
@@ -21,4 +22,4 @@ to file paths — this maps the layout itself.
 
 ## Shared directories / doc groups
 
-_This project belongs to 1 shared-doc group. Membership is machine-local state, not project structure, so it is not published here — see the TangleClaw UI for this install's groups._
+_Shared-doc group membership is machine-local state, not project structure, so it is not published here — see the TangleClaw UI for this install's groups._

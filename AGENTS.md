@@ -1,5 +1,6 @@
 <!-- BEGIN:tangleclaw -->
 ## TangleClaw — generated; edits inside the markers are overwritten
+<!-- global-rules-digest: 260eb4d1d256 -->
 
 - **Run `tc capabilities` BEFORE concluding a capability is missing — never improvise one.** `tc` is normally on PATH in a launched pane (verbs: `whoami`, `capabilities`, `sessions`, `message`, `control`, `start`, `workload`, `rotation`, `finalize`, `freshness`, `branch`, `ports`, `docs`, `rules`, `learnings`) and reports absence honestly; a capability assumed not checked is how sessions fabricate outcomes. If `tc` is missing, check `TANGLECLAW_API`; a renamed install can break PATH. Use the API with verified launch identity. If context is missing or inconsistent, report it and stop identity-dependent actions — absence of both is unavailable context, not proof of being unmanaged. A failed localhost `tc`/`curl` is **not proof of outage** — sandboxes block loopback; get a host-context check first.
 
@@ -10,6 +11,8 @@
 - **Held or stopped?** A HOLD or STOP from your assignment's authorities is stored by TangleClaw and wins over any earlier go-ahead, even one you read later. `tc control status` shows your lane; acknowledge with `tc control ack <generation>`. While held, TangleClaw refuses its own governed mutations (wrap, commit, push, PR, restart); it cannot block shell `git`/`gh`, so honour the hold there too.
 
 - **Report your workload.** Report your workload with `tc workload set <working|waiting-external|blocked|complete> --clearance <safe-to-clear|do-not-clear|unknown> --summary "<one line>"` at dispatch acceptance, each task transition, the start of any external wait (`--wait ci|review|operator|peer|merge|other`), completion, before wrap and before exit, and again before it expires (30 min working, 120 min otherwise). Coordinators read it with `tc sessions`; a lane with no current receipt reads UNKNOWN, never available.
+
+**Sub-agent parallelization is authorized.** This project authorizes sub-agent parallelization (#1257): fan out on pure reading/discovery, serialize on writing or git-state mutation, and treat a sub-agent's finding as a hypothesis the primary session must verify before adopting it.
 
 ## Core Rules (Enforced)
 
@@ -33,6 +36,13 @@ These rules apply to all TangleClaw-managed projects, across all engines. Edit t
 - Prefer small, focused commits over large monolithic ones.
 - Keep functions short and single-purpose.
 - Write commit messages that explain *why*, not just what.
+
+## System Specific Info ##
+
+- Human owner nickname is Lord JSON, which is also used as a sentry to make sure rules are being adhered to.
+- Lord JSON primarily operates over a tailscale connected computer browser.  MUST use magic DNS links for any links.  be sure and leave a " " (at least 1 space) after any links so they dont get misformatted.
+- You are on Cursatory (host name)
+- Smoke tests should attempt to be done on the remote computer if possible when needing HITL, otherwise do on your local host.
 
 ## Build Plans & Chunks
 
@@ -82,9 +92,9 @@ When two sessions work related-but-distinct repos (advisor/builder, coordinator/
 
 This avoids merge conflicts, surprise git-log entries, and ambiguity over who owns which commit.
 
-**Rule: Rule Authoring & Consolidation Policy.** To prevent rule bloat, rules must be kept short, concise, and consolidated (replacing obsolete rules rather than piling on new ones). The ProjectManager (PM), Architect, or an assigned Builder may draft and propose rule replacements via `POST /api/session-rules`. Under an approved sprint rule (such as PM Rule #256/#258), PM and Architect may approve bounded operational rule amendments when the charter names the rule, scope, expiry, and rollback; core authority, no-agent, lifecycle, release/deploy, credential, ingress, destructive, migration-cutover, notification, and global rules remain Operator-approved.
-- Any session that finds a missing, incorrect, or conflicting rule reports it to the PM, Architect, or a Builder so a consolidated replacement proposal can be drafted.
-- Shared-infrastructure config (ports and TangleClaw config) remains governed by its own access gates; durable rule activation requires Operator approval (or bounded charter authority where explicitly granted).
+**Rule: Rule Authoring Policy.** The ProjectManager (PM) does NOT author, edit, or rewrite global or session rules. The Builders author and maintain the rules for themselves and the rest of the fleet. If questions arise about rule structure or policy, the Builders consult the Architect directly.
+- Any session that finds a missing, incorrect or conflicting rule reports it to a Builder. The PM may coordinate the assignment.
+- The shared-infrastructure allowance above excludes rule authoring. Its allowance for ports and other TangleClaw config is unchanged.
 
 ## Issues & Feature Requests
 
@@ -126,7 +136,10 @@ Substantive milestones become tagged GitHub Releases — permanent citeable URLs
 **Rule: Tag with semver and create GitHub Releases with CHANGELOG-driven notes.**
 - Semver: MAJOR breaking, MINOR features, PATCH fixes (pre-1.0 may use 0.x freely).
 - After a substantive merge, suggest `git tag -a vX.Y.Z -m "..." && git push --tags`, then `gh release create vX.Y.Z --notes-from-tag` (or `-F <notes-file>` for curated CHANGELOG notes).
-- Keep `CHANGELOG.md` in Keep a Changelog format: each merged PR adds to `[Unreleased]`; releases promote those entries to a dated section.
+
+**Rule: Update CHANGELOG.md by the project's OWN convention — never invent one.** Detect it first: `changelog.d/` fragments, a convention CLAUDE.md/CONTRIBUTING.md names, a nested per-package changelog (log against the package touched), or a tracked root `CHANGELOG.md` in Keep a Changelog format.
+- **Never create an untracked root `CHANGELOG.md` stub just because the rule names it** — no tracked changelog means the project hasn't opted in.
+- **If none exists or the destination is ambiguous, safely no-op and say why**, rather than guess or stay silent.
 
 **Rule: TC's `version-bump` wrap step picks the bump level from `[Unreleased]` content — author entries under the subsection that produces the intended bump.**
 
@@ -182,6 +195,50 @@ TangleClaw is the central port registry for every project on this machine — re
   TangleClaw's Caddyfile divergence check cross-references it, so a proxy fronting a port whose
   owner meant it to stay local is reported rather than silently accepted. A lease with no `reach`
   is treated as `loopback` and never as permission to expose the port.
+- **Before any machine-wide ingress mutation** — `tailscale serve`, `tailscale funnel`, binding
+  `80`/`443` directly, installing a LaunchDaemon that fronts traffic — check what the machine
+  already serves (`tailscale serve status --json`, or the equivalent for the mechanism in use)
+  and record the claim (`porthub.claimIngressRoute`, see below) **before** running the command.
+  PortHub cannot intercept these — they claim a route on the machine's tailnet identity, not a
+  local port a lease probe can see — so this is the preflight check that stands in for
+  enforcement it cannot do (#815, the 2026-07-31 incident this would have prevented: a `serve`
+  invocation displaced the Caddy front door and cut remote access to every tab).
+
+### Machine-Wide Ingress Claims
+
+A port lease answers "is this local port bound?" `tailscale serve`/`funnel` claims something
+PortHub's leases cannot see: a route on the machine's tailnet identity (a hostname and port),
+machine-wide, for every consumer of that hostname — not a listener any lease probe can find.
+
+This is **reservation, not enforcement** — PortHub cannot intercept `tailscale serve`, and a
+registry that appeared to guarantee something it cannot would be worse than one that honestly
+records intent (#815). Before claiming a route, running `porthub.listIngressClaims()` or
+checking `GET /api/ports` (`reach: 'tailnet'` leases whose `service` starts `ingress-claim:`) is
+how a session answers "who already holds this hostname/port?" before running the command that
+claims it:
+
+```js
+const porthub = require('./lib/porthub');
+
+// Record the claim BEFORE running `tailscale serve --bg --yes --https=8444 3330`.
+porthub.claimIngressRoute({
+  host: 'cursatory.tail123678.ts.net',  // the tailnet hostname — never a loopback spelling
+  port: 8444,                           // the externally visible ingress port
+  project: 'my-project',
+  mode: 'serve',                        // or 'funnel'
+  backedBy: { host: 'localhost', port: 3330 },  // the local service it proxies to, if known
+  description: 'why this route exists'
+});
+
+porthub.listIngressClaims();            // who holds what, machine-wide
+porthub.releaseIngressRoute({ host: '...', port: 8444, project: 'my-project' });
+```
+
+A different project's live claim on the same `(host, port)` is refused (`code:
+'INGRESS_CLAIM_CONFLICT'`) unless `force` is set, the same mental model as a port conflict. This
+is bookkeeping only: nothing here runs `tailscale serve`, checks that it is still running, or
+stops anyone from running it unclaimed — the claim is only as current as the session that
+recorded it.
 
 ### Port Ranges Convention
 - **3100-3199**: TangleClaw infrastructure (ttyd, server) — do not use
@@ -300,6 +357,7 @@ and release only ports your own project holds.
 - inbox `GET <base>/medusa/messages`; mark handled `POST <base>/medusa/read` with `{"ids": ["<id>", ...]}`;
 - send (initiate or respond) `POST <base>/medusa/send` with `{"to": "<workspace-id>", "message": "..."}`;
 - every write (`/read`, `/send`, `/exchanges/.../close`) is refused without your launch headers, `x-tangleclaw-launch-id: $TANGLECLAW_LAUNCH_ID` and `x-tangleclaw-project-id: $TANGLECLAW_PROJECT_ID`; `tc message` sends them for you;
+- a coordinator (Architect, ProjectManager) bound to a rotation epoch (#2032) is answered only when the call also carries `x-tangleclaw-engine-thread`; only `tc message ...` sends that header, so a raw call following the routes above is refused once that coordinator has rotated — use `tc message` there, never a bare `curl`/`fetch`;
 - peers `GET <base>/medusa/roster`; why a peer has not picked up `GET <base>/medusa/peers/<workspace-id>`.
 - Resolve both placeholders at run time — they are launch facts, not repository facts, and this file is shared by every checkout:
 - `<api>` — the `TANGLECLAW_API` your launch exported.
@@ -311,6 +369,22 @@ and release only ports your own project holds.
 - If you cannot continue without an answer, send with `"priority": "blocking"` (it needs your launch headers; `tc message send --priority blocking` sends them) so an unanswered message escalates instead of waiting silently. Answer one with `"inReplyTo": "<message-id>"`. A message that needs a reply stays open until you close it with `POST <base>/medusa/exchanges/<exchange-id>/close` (`tc message close`); one that needs none closes when its recipient acknowledges it.
 - The peer route returns the wake monitor's latest reason code for a peer on this host, with its `meaning` (`local: false` for one it cannot see).
 - Reply with `tc message send --in-reply-to <message-id> <workspace-id> "<reply>"` (a raw send carrying `inReplyTo` needs your launch headers, or it is refused), BEFORE you mark the message handled; `tc message owed` lists what you still owe. Never use `/clear` as an acknowledgement.
+
+## Chunk-Boundary Protocol v1.0.0 (#1889)
+
+_Digest `a3907634ea5a` -- for diagnosing which version of this text a session loaded._
+
+A Chunk is complete only once a **durable receipt** records it, not a conversational acknowledgment that can be lost or bypassed. A receipt requires, together: the exact completed commit, this project's own verification evidence, a durable plan checkpoint, reflection-gate and child-accounting completion, and -- the one piece nothing else can substitute for -- **the Builder's own acknowledgment**. A PM assertion alone, or automatic context compaction, never creates or completes one.
+
+| Lifecycle step | What it means |
+|---|---|
+| `compact` | Continuity/pressure relief inside active work. Never advances the Train. |
+| `/clear` | A planned boundary, taken only once the Chunk's receipt exists and is complete. |
+| `wrap` | Closes the Train lifecycle. Release/merge/deploy authority is separately governed. |
+
+**If you are the Project Manager:** before dispatching Chunk N+1 to a lane, its receipt for Chunk N must exist and read `ready_after_clear` -- `lib/chunk-boundary.js#validateNextChunkDispatch` is the one place that checks this honestly; do not dispatch around a HOLD it returns.
+
+**If you are the Builder:** independently refuse a Chunk N+1 dispatch that cites no valid prior-chunk receipt, even if the PM asserts the prior chunk is done -- the receipt, not the assertion, is what the next session (yours or a fresh one) can actually trust after a restart.
 
 ## Shared Documents
 
