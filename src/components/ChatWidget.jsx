@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import ReactMarkdown from "react-markdown";
 
 const WORKER_URL = "/api/chat";
+const CHAT_TIMEOUT_MS = 25000;
 
 export default function ChatWidget({ visitorType, onTriggerModal }) {
   const [isOpen, setIsOpen] = useState(false);
@@ -18,6 +19,7 @@ export default function ChatWidget({ visitorType, onTriggerModal }) {
   const [hasNewMessage, setHasNewMessage] = useState(false);
   const [isLargeScreen, setIsLargeScreen] = useState(false);
   const [isVirtualInterview, setIsVirtualInterview] = useState(false);
+  const [retryRequest, setRetryRequest] = useState(null);
   
   const messagesEndRef = useRef(null);
 
@@ -36,6 +38,59 @@ export default function ChatWidget({ visitorType, onTriggerModal }) {
       messagesEndRef.current.scrollIntoView({ behavior: "smooth" });
     }
   }, [messages, isLoading]);
+
+  const requestAssistant = async (requestMessages, requestText) => {
+    setIsLoading(true);
+    setRetryRequest(null);
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), CHAT_TIMEOUT_MS);
+
+    try {
+      const res = await fetch(WORKER_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ messages: requestMessages }),
+        signal: controller.signal,
+      });
+
+      if (!res.ok) {
+        let errorMsg = `HTTP error! status: ${res.status}`;
+        try {
+          const data = await res.json();
+          if (data.error) errorMsg = data.error;
+        } catch (_) {
+          // Ignore non-JSON error responses
+        }
+        throw new Error(errorMsg);
+      }
+
+      const data = await res.json();
+      if (data.text) {
+        setMessages((prev) => [...prev, { role: "assistant", content: data.text }]);
+      } else {
+        throw new Error(data.error || "The interview returned an empty response.");
+      }
+    } catch (err) {
+      console.error("Chat error:", err);
+      const timedOut = err.name === "AbortError";
+      setRetryRequest({ messages: requestMessages, text: requestText });
+      setMessages((prev) => [
+        ...prev,
+        {
+          role: "assistant",
+          content: timedOut
+            ? "The virtual interview took too long to respond. Please try again."
+            : (err.message || "The virtual interview is temporarily unavailable. Please try again."),
+          isError: true,
+        },
+      ]);
+    } finally {
+      clearTimeout(timeoutId);
+      setIsLoading(false);
+    }
+  };
 
   const handleSend = async (textToSend) => {
     const text = textToSend || input;
@@ -93,49 +148,17 @@ export default function ChatWidget({ visitorType, onTriggerModal }) {
       return;
     }
 
-    setIsLoading(true);
-
     const updatedMessages = [...messages, { role: "user", content: text }];
     setMessages(updatedMessages);
+    await requestAssistant(updatedMessages, text);
+  };
 
-    try {
-      const res = await fetch(WORKER_URL, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ messages: updatedMessages }),
-      });
-
-      if (!res.ok) {
-        let errorMsg = `HTTP error! status: ${res.status}`;
-        try {
-          const data = await res.json();
-          if (data.error) errorMsg = data.error;
-        } catch (_) {
-          // Ignore non-JSON error responses
-        }
-        throw new Error(errorMsg);
-      }
-
-      const data = await res.json();
-      if (data.text) {
-        setMessages((prev) => [...prev, { role: "assistant", content: data.text }]);
-      } else if (data.error) {
-        throw new Error(data.error);
-      }
-    } catch (err) {
-      console.error("Chat error:", err);
-      setMessages((prev) => [
-        ...prev,
-        {
-          role: "assistant",
-          content: err.message || "Sorry, I encountered an issue connecting to the chat helper. Please try again in a bit!",
-        },
-      ]);
-    } finally {
-      setIsLoading(false);
-    }
+  const handleRetry = async () => {
+    if (!retryRequest || isLoading) return;
+    setMessages((prev) => prev.filter((message, index) => (
+      index !== prev.length - 1 || !message.isError
+    )));
+    await requestAssistant(retryRequest.messages, retryRequest.text);
   };
 
   // Toggle widget and clear notification
@@ -391,6 +414,26 @@ export default function ChatWidget({ visitorType, onTriggerModal }) {
                     />
                   ))}
                 </div>
+              )}
+              {retryRequest && !isLoading && (
+                <button
+                  type="button"
+                  onClick={handleRetry}
+                  style={{
+                    alignSelf: "flex-start",
+                    marginTop: 4,
+                    padding: "8px 14px",
+                    borderRadius: 9999,
+                    border: "1px solid rgba(251, 191, 36, 0.55)",
+                    background: "rgba(251, 191, 36, 0.1)",
+                    color: "#fbbf24",
+                    fontSize: 12,
+                    fontWeight: 700,
+                    cursor: "pointer",
+                  }}
+                >
+                  Retry response
+                </button>
               )}
               <div ref={messagesEndRef} />
             </div>

@@ -4,6 +4,9 @@ All notable changes to JasonVaughanComPortfolio are documented in this file.
 
 ## [Unreleased]
 
+### Fixed
+- **Virtual Interview Resilience** — Added bounded Gemini retries, a fallback chat model, graceful operation when embedding retrieval is unavailable, a 25-second browser timeout, and a Retry button that resubmits failed requests without duplicating the visitor's message.
+
 ## [0.6.0] - 2026-10-27
 
 ### Added

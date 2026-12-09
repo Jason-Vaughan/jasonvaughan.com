@@ -2,6 +2,73 @@ import fs from 'fs';
 import path from 'path';
 import { GoogleGenAI } from '@google/genai';
 
+const CHAT_MODELS = (process.env.GEMINI_CHAT_MODELS || 'gemini-3.1-flash-lite,gemini-2.5-flash')
+  .split(',')
+  .map(model => model.trim())
+  .filter(Boolean);
+const MODEL_ATTEMPT_TIMEOUT_MS = 6000;
+
+export function isRetryableProviderError(error) {
+  const status = Number(error?.status || error?.code || error?.error?.code);
+  const message = String(error?.message || error || '');
+  return [408, 429, 500, 502, 503, 504].includes(status)
+    || /\b(408|429|500|502|503|504)\b|UNAVAILABLE|RESOURCE_EXHAUSTED|high demand|timed? out|ETIMEDOUT/i.test(message);
+}
+
+export function withTimeout(promise, timeoutMs = MODEL_ATTEMPT_TIMEOUT_MS) {
+  let timeoutId;
+  const timeout = new Promise((_, reject) => {
+    timeoutId = setTimeout(() => {
+      const error = new Error(`Gemini request timed out after ${timeoutMs}ms`);
+      error.code = 'ETIMEDOUT';
+      reject(error);
+    }, timeoutMs);
+  });
+
+  return Promise.race([promise, timeout]).finally(() => clearTimeout(timeoutId));
+}
+
+export async function retryTransient(operation, { attempts = 2, delayMs = 250 } = {}) {
+  let lastError;
+  for (let attempt = 1; attempt <= attempts; attempt += 1) {
+    try {
+      return await operation(attempt);
+    } catch (error) {
+      lastError = error;
+      if (!isRetryableProviderError(error) || attempt === attempts) throw error;
+      await new Promise(resolve => setTimeout(resolve, delayMs * attempt));
+    }
+  }
+  throw lastError;
+}
+
+export async function generateWithFallback(ai, payload, models = CHAT_MODELS) {
+  let lastTransientError;
+
+  for (let index = 0; index < models.length; index += 1) {
+    const model = models[index];
+    try {
+      const response = await retryTransient(
+        () => withTimeout(ai.models.generateContent({ model, ...payload })),
+        { attempts: index === 0 ? 2 : 1 }
+      );
+      return { response, model };
+    } catch (error) {
+      if (isRetryableProviderError(error)) {
+        lastTransientError = error;
+        console.warn(`Chat model ${model} temporarily unavailable; trying fallback.`, error.message);
+        continue;
+      }
+      if (index > 0 && lastTransientError) {
+        console.warn(`Fallback model ${model} is unavailable.`, error.message);
+        continue;
+      }
+      throw error;
+    }
+  }
+
+  throw lastTransientError || new Error('No Gemini chat model is configured');
+}
 
 function cosineSimilarity(vecA, vecB) {
   let dotProduct = 0;
@@ -40,24 +107,30 @@ export default async function handler(req, res) {
 
     const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
     let contextText = '';
+    let ragStatus = 'empty';
     if (db.length > 0 && retrievalQuery.trim()) {
-      // Embed the user's query
-      const embedResponse = await ai.models.embedContent({
-        model: 'gemini-embedding-2',
-        contents: retrievalQuery,
-      });
-      const queryVec = embedResponse.embeddings[0].values;
+      try {
+        // Retrieval improves answers, but chat should still work if the embedding
+        // service is busy. Keep this to one bounded attempt and degrade gracefully.
+        const embedResponse = await withTimeout(ai.models.embedContent({
+          model: 'gemini-embedding-2',
+          contents: retrievalQuery,
+        }), 5000);
+        const queryVec = embedResponse.embeddings[0].values;
 
-      // Compute Cosine Similarity
-      const results = db
-        .filter(item => item.embedding && Array.isArray(item.embedding))
-        .map(item => ({
-        ...item,
-        score: cosineSimilarity(queryVec, item.embedding)
-      })).filter(item => item.score > 0.5).sort((a, b) => b.score - a.score);
+        const results = db
+          .filter(item => item.embedding && Array.isArray(item.embedding))
+          .map(item => ({
+            ...item,
+            score: cosineSimilarity(queryVec, item.embedding)
+          })).filter(item => item.score > 0.5).sort((a, b) => b.score - a.score);
 
-      const topResults = results.slice(0, 5);
-      contextText = topResults.map(item => item.text).join('\n\n');
+        contextText = results.slice(0, 5).map(item => item.text).join('\n\n');
+        ragStatus = 'ready';
+      } catch (error) {
+        ragStatus = 'degraded';
+        console.warn('Embedding retrieval unavailable; continuing without RAG context.', error.message);
+      }
     }
 
     let statsBlock = `- Total Projects: 26\n- Total LOC: 850K+\n- Total Tests Passing: 4,000+\n`;
@@ -100,17 +173,22 @@ ${contextText || "Jason Vaughan is a self-taught full-stack developer with 25 ye
       parts: [{ text: m.role === 'user' ? `<visitor_query>${m.content}</visitor_query>` : m.content }]
     }));
 
-    const response = await ai.models.generateContent({
-      model: 'gemini-3.1-flash-lite',
+    const { response, model } = await generateWithFallback(ai, {
       contents: formattedMessages,
-      config: {
-        systemInstruction: systemPrompt,
-      }
+      config: { systemInstruction: systemPrompt }
     });
 
+    res.setHeader('X-Chat-Model', model);
+    res.setHeader('X-RAG-Status', ragStatus);
     return res.status(200).json({ text: response.text });
   } catch (error) {
     console.error('Chat endpoint error:', error);
+    if (isRetryableProviderError(error)) {
+      return res.status(503).json({
+        error: 'The virtual interview is temporarily busy. Please retry in a moment.',
+        retryable: true,
+      });
+    }
     return res.status(500).json({ error: error.message || 'Internal server error' });
   }
 }
