@@ -1,7 +1,7 @@
 {
   "username": "Jason-Vaughan",
-  "weeklyCommits": 492,
-  "totalContributionsYear": 18854,
+  "weeklyCommits": 576,
+  "totalContributionsYear": 18955,
   "totalForks": 25,
   "totalStars": 34,
   "repoBreakdown": {
@@ -210,47 +210,8 @@
       "stars": 0
     }
   },
-  "updatedAt": "2026-12-12T12:35:40.188Z",
+  "updatedAt": "2026-12-13T10:24:55.245Z",
   "weeks": [
-    {
-      "contributionDays": [
-        {
-          "date": "2025-12-07",
-          "contributionCount": 2,
-          "color": "#9be9a8"
-        },
-        {
-          "date": "2025-12-08",
-          "contributionCount": 0,
-          "color": "#ebedf0"
-        },
-        {
-          "date": "2025-12-09",
-          "contributionCount": 2,
-          "color": "#9be9a8"
-        },
-        {
-          "date": "2025-12-10",
-          "contributionCount": 0,
-          "color": "#ebedf0"
-        },
-        {
-          "date": "2025-12-11",
-          "contributionCount": 0,
-          "color": "#ebedf0"
-        },
-        {
-          "date": "2025-12-12",
-          "contributionCount": 0,
-          "color": "#ebedf0"
-        },
-        {
-          "date": "2025-12-13",
-          "contributionCount": 0,
-          "color": "#ebedf0"
-        }
-      ]
-    },
     {
       "contributionDays": [
         {
@@ -2264,17 +2225,26 @@
         },
         {
           "date": "2026-12-10",
-          "contributionCount": 186,
+          "contributionCount": 187,
           "color": "#30a14e"
         },
         {
           "date": "2026-12-11",
-          "contributionCount": 113,
-          "color": "#40c463"
+          "contributionCount": 134,
+          "color": "#30a14e"
         },
         {
           "date": "2026-12-12",
-          "contributionCount": 2,
+          "contributionCount": 73,
+          "color": "#40c463"
+        }
+      ]
+    },
+    {
+      "contributionDays": [
+        {
+          "date": "2026-12-13",
+          "contributionCount": 8,
           "color": "#9be9a8"
         }
       ]
