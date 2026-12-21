@@ -1,7 +1,7 @@
 {
   "username": "Jason-Vaughan",
-  "weeklyCommits": 188,
-  "totalContributionsYear": 19131,
+  "weeklyCommits": 102,
+  "totalContributionsYear": 19156,
   "totalForks": 25,
   "totalStars": 34,
   "repoBreakdown": {
@@ -210,47 +210,8 @@
       "stars": 0
     }
   },
-  "updatedAt": "2026-12-20T02:30:33.385Z",
+  "updatedAt": "2026-12-21T02:48:40.657Z",
   "weeks": [
-    {
-      "contributionDays": [
-        {
-          "date": "2025-12-14",
-          "contributionCount": 0,
-          "color": "#ebedf0"
-        },
-        {
-          "date": "2025-12-15",
-          "contributionCount": 0,
-          "color": "#ebedf0"
-        },
-        {
-          "date": "2025-12-16",
-          "contributionCount": 17,
-          "color": "#9be9a8"
-        },
-        {
-          "date": "2025-12-17",
-          "contributionCount": 2,
-          "color": "#9be9a8"
-        },
-        {
-          "date": "2025-12-18",
-          "contributionCount": 0,
-          "color": "#ebedf0"
-        },
-        {
-          "date": "2025-12-19",
-          "contributionCount": 0,
-          "color": "#ebedf0"
-        },
-        {
-          "date": "2025-12-20",
-          "contributionCount": 0,
-          "color": "#ebedf0"
-        }
-      ]
-    },
     {
       "contributionDays": [
         {
@@ -2274,7 +2235,16 @@
         },
         {
           "date": "2026-12-19",
-          "contributionCount": 5,
+          "contributionCount": 8,
+          "color": "#9be9a8"
+        }
+      ]
+    },
+    {
+      "contributionDays": [
+        {
+          "date": "2026-12-20",
+          "contributionCount": 22,
           "color": "#9be9a8"
         }
       ]
