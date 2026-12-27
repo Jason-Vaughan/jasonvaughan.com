@@ -43,3 +43,19 @@ export function formatDelta(d) {
   if (abs >= 1_000) return `${sign}${(abs / 1000).toFixed(abs >= 100_000 ? 0 : 1)}K`;
   return `${sign}${abs.toLocaleString()}`;
 }
+
+/**
+ * Format a plain calendar date ("YYYY-MM-DD") for display, e.g. "Dec 27, 2026".
+ * JavaScript reads such a string as midnight UTC, so formatting it in the
+ * visitor's own zone shows the day before anywhere west of UTC. Formatting in
+ * UTC keeps the date that was written.
+ *
+ * @param {string|null|undefined} iso
+ * @returns {string|null} null when the value is missing or not a date.
+ */
+export function formatCalendarDate(iso) {
+  if (!iso) return null;
+  const d = new Date(iso);
+  if (isNaN(d)) return null;
+  return d.toLocaleDateString("en-US", { timeZone: "UTC", year: "numeric", month: "short", day: "numeric" });
+}

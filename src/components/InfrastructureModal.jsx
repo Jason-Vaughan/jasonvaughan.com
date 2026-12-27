@@ -1,5 +1,6 @@
 import React, { useEffect } from "react";
 import { createPortal } from "react-dom";
+import { formatCalendarDate } from "../utils/format";
 
 export default function InfrastructureModal({ isOpen, onClose, model }) {
   useEffect(() => {
@@ -99,7 +100,7 @@ export default function InfrastructureModal({ isOpen, onClose, model }) {
               <div>
                 <div style={{ fontSize: 11, fontWeight: 700, color: "#71717a", textTransform: "uppercase", letterSpacing: 1 }}>Evaluated</div>
                 <div style={{ fontSize: 14, color: "#fafafa", marginTop: 6 }}>
-                  {new Date(model.evaluated).toLocaleDateString()}
+                  {formatCalendarDate(model.evaluated)}
                 </div>
               </div>
             )}

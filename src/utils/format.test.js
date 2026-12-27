@@ -1,5 +1,5 @@
-import { describe, test, expect } from "vitest";
-import { formatBigNumber, formatDelta } from "./format.js";
+import { describe, test, expect, afterEach } from "vitest";
+import { formatBigNumber, formatCalendarDate, formatDelta } from "./format.js";
 
 describe("formatBigNumber", () => {
   test("formats sub-1k integers with toLocaleString (no suffix)", () => {
@@ -80,5 +80,28 @@ describe("formatDelta", () => {
     expect(formatDelta(6_191_876_497)).toBe("+6.19B");
     expect(formatDelta(1_000_000_000)).toBe("+1.00B");
     expect(formatDelta(-2_500_000_000)).toBe("−2.50B");
+  });
+});
+
+describe("formatCalendarDate", () => {
+  const originalTz = process.env.TZ;
+  afterEach(() => {
+    if (originalTz === undefined) delete process.env.TZ;
+    else process.env.TZ = originalTz;
+  });
+
+  test.each(["America/Los_Angeles", "America/Mexico_City", "UTC", "Asia/Tokyo"])(
+    "shows the written day to a visitor in %s",
+    (tz) => {
+      process.env.TZ = tz;
+      expect(formatCalendarDate("2026-12-27")).toBe("Dec 27, 2026");
+      expect(formatCalendarDate("2026-09-05")).toBe("Sep 5, 2026");
+    },
+  );
+
+  test("returns null for a missing or unreadable date", () => {
+    expect(formatCalendarDate(undefined)).toBeNull();
+    expect(formatCalendarDate("")).toBeNull();
+    expect(formatCalendarDate("soon")).toBeNull();
   });
 });
