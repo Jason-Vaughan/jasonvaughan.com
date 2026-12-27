@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { formatBigNumber } from "../utils/format";
+import { formatBigNumber, formatCalendarDate } from "../utils/format";
 import { partitionMonadModels } from "../utils/monadModels";
 import ShareLink from "./ShareLink";
 import InfrastructureModal from "./InfrastructureModal";
@@ -630,6 +630,7 @@ export default function Infrastructure() {
                         outcomeBg = "rgba(239,68,68,0.15)";
                         outcomeColor = "#f87171";
                       }
+                      const testedOn = formatCalendarDate(m.evaluated);
 
                       return (
                         <div
@@ -651,6 +652,7 @@ export default function Infrastructure() {
                             <div style={{ display: "flex", alignItems: "baseline", gap: 8, flexWrap: "wrap" }}>
                               <span style={{ fontWeight: 700, fontSize: 14, color: "#fafafa" }}>{m.name}</span>
                               {m.size && <span style={{ fontSize: 12, color: "#71717a" }}>{m.size}</span>}
+                              {testedOn && <span style={{ fontSize: 12, color: "#a1a1aa" }}>Tested {testedOn}</span>}
                             </div>
                             <div style={{ fontSize: 13, color: "#a1a1aa", marginTop: 4, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
                               {m.verdict}
