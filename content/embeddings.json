@@ -41,8 +41,8 @@
   },
   {
     "type": "project",
-    "id": "notse",
-    "text": "Project Notse: Networked teleprompter for broadcast and live event production, connecting Windows/macOS over WebSockets."
+    "id": "tangleglass",
+    "text": "Project TangleGlass: Teleprompter for broadcast and live event production. Built because graphics operators were scrolling speaker notes inside PowerPoint, where one wrong move skips a slide in front of the room. It pulls the notes out of the live PowerPoint into a real prompter that follows the slides. A Mac app and a Windows helper talk over the network. Coming soon at glass.tangleclaw.com."
   },
   {
     "type": "project",
