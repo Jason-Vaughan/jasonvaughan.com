@@ -7,7 +7,7 @@ import tiltclawLogo from "../assets/projects/tiltclaw_logo.png";
 import tangleclawLogo from "../assets/projects/tangleclaw.png";
 import tanglebrainLogo from "../assets/projects/tanglebrain.png";
 import cierreLogo from "../assets/projects/cierresensei.png";
-import notseLogo from "../assets/projects/notse.png";
+import tangleglassLogo from "../assets/projects/tangleglass.svg";
 import scrapegoatLogo from "../assets/projects/scrapegoat.png";
 import clawbridgeLogo from "../assets/projects/clawbridge.png";
 import bakedStats from "./baked-stats.json";
@@ -134,7 +134,7 @@ export const featuredProjects = {
   }
 };
 
-// Projects list for the general directory grid (ScrapeGoat, Notse, ClawBridge)
+// Projects list for the general directory grid (ScrapeGoat, TangleGlass, ClawBridge)
 export const gridProjects = [
   {
     slug: "scrapegoat",
@@ -151,16 +151,15 @@ export const gridProjects = [
     screenshots: null,
   },
   {
-    slug: "notse",
-    title: "Notse",
-    image: notseLogo,
-    blurb: "Networked teleprompter for broadcast and live event production. A Windows helper drives PowerPoint via Microsoft COM; the Mac app shows the prompter and writes notes back to slides on Cmd+E. Built from inside the workflow it serves. Closed-source — commercial license.",
-    repo: { owner: "Jason-Vaughan", repo: "notse-releases" },
-    link: "/notse",
-    linkLabel: "View licensing",
+    slug: "tangleglass",
+    title: "TangleGlass",
+    image: tangleglassLogo,
+    blurb: "TelePrompter application for broadcast and live event production. A Windows helper follows the live PowerPoint; the Mac app shows the prompter. Built from inside the workflow it serves. Coming soon.",
+    link: "/tangleglass",
+    linkLabel: "Take a look",
     tags: ["Electron", "PowerPoint COM", "WebSockets", "Broadcast"],
-    accent: "#f59e0b",
-    badge: { label: "Commercial · License", tone: "commercial" },
+    accent: "#43c78a",
+    badge: { label: "Coming Soon", tone: "commercial" },
     screenshots: null,
   },
   {

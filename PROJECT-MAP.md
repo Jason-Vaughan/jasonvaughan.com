@@ -14,7 +14,7 @@ to file paths — this maps the layout itself.
 - `changelog.d/` — <!-- describe -->
 - `content/` — pre-generated data files (contains `embeddings.json` for semantic search).
 - `docs/` — non-app documents: resume/cover-letter files (`Resume/`), plus a legacy built `index.html` + `legacyfiles/` from the pre-GitHub-Actions docs/-folder Pages deploy.
-- `public/` — static assets served verbatim by Vite/Pages: `CNAME`, the `/notse` landing page, OG-rich `/share/<id>/` stubs + `share-images/`, `writing/`, images.
+- `public/` — static assets served verbatim by Vite/Pages: `CNAME`, the `/tangleglass` coming-soon page, OG-rich `/share/<id>/` stubs + `share-images/`, `writing/`, images.
 - `scratch/` — agent scratchpad for temporary files and data.
 - `scripts/` — build-time generators: `generate-share-pages.mjs` (per-card `/share/<id>/` OG stubs) and `generate-og-images.mjs` (their social-preview PNGs).
 - `src/` — the React app (Vite): `components/` (hero cards, BuilderStats, Collapsible…), `data/` (card/skill/cert data + share-cards), `hooks/` (`useGitHubLatestRelease`), `utils/`, with vitest tests colocated next to what they cover.

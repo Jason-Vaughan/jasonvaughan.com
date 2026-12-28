@@ -10,7 +10,7 @@ import { registerSection, unregisterSection } from "../utils/sectionRegistry";
  *
  * Body content stays MOUNTED while collapsed and is hidden with CSS (an
  * animated `grid-template-rows` 0fr→1fr). This is deliberate: deep-links can
- * target cards *inside* a section (e.g. `#notse` in the Projects grid), so
+ * target cards *inside* a section (e.g. `#tangleglass` in the Projects grid), so
  * those elements must exist in the DOM even while the section is closed. The
  * deep-link handler in App.jsx walks up from the target via the
  * `[data-collapsible]` marker, opens the enclosing section, then scrolls +

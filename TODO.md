@@ -14,7 +14,7 @@ Issues fixed in PRs are removed from this list — git history is the record. Us
 ### Content / Bio
 - [ ] **Portfolio interview** — structured intake before writing portfolio content (resumes don't capture everything). Goal: get the "why" behind each project.
 - [ ] **Cierre Sensei screenshots** — add to the Cierre Sensei hero card.
-- [ ] **Notse screenshots** — add to the Notse project card (currently logo only).
+- [ ] **TangleGlass screenshots** — add to the TangleGlass project card (currently logo only).
 - [ ] **Refuctor screenshots** — same.
 - [ ] **Resume access** — either a password-protected resume PDF link or a "Request Resume" CTA that emails the user. Decision needed: gated download (Web3Forms or similar to capture requester) vs. a one-line form, vs. a direct PDF behind a shared password.
 - [ ] **Creative work links** — add a section (or footer links) for artwork, photography, and music. Decide: separate sub-pages on the site, or external links (Instagram / Bandcamp / personal galleries)?
