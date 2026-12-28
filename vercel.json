@@ -1,12 +1,22 @@
 {
   "redirects": [
     {
-      "source": "/notse/:path*",
+      "source": "/notse",
+      "destination": "/tangleglass",
+      "permanent": true
+    },
+    {
+      "source": "/notse/(.*)",
       "destination": "/tangleglass",
       "permanent": true
     },
     {
       "source": "/projects/notse",
+      "destination": "/projects/tangleglass",
+      "permanent": true
+    },
+    {
+      "source": "/projects/notse/",
       "destination": "/projects/tangleglass",
       "permanent": true
     }

@@ -9,6 +9,7 @@ All notable changes to JasonVaughanComPortfolio are documented in this file.
 - **Test dates on evaluated models** — Each row of the Monad-1 card's "AI Models Evaluated" list now shows the date the model was tested. The list order comes from Monad-1, newest first.
 
 ### Fixed
+- **Old Notse address with a trailing slash** — `/notse/` now redirects to `/tangleglass`. It opened the main site instead, and the app links to that form.
 - **Evaluated date a day early** — The model pop-up showed the day before the real test date to visitors west of UTC. Both places now use `formatCalendarDate` in `src/utils/format.js`.
 
 ## [0.6.1] - 2026-12-09

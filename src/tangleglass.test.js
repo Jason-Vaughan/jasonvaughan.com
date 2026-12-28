@@ -22,8 +22,9 @@ describe("TangleGlass coming-soon page", () => {
   it("takes over the old addresses", () => {
     expect(existsSync("public/notse")).toBe(false);
     const to = Object.fromEntries(redirects.map((r) => [r.source, r.destination]));
-    expect(to["/notse/:path*"]).toBe("/tangleglass");
-    expect(to["/projects/notse"]).toBe("/projects/tangleglass");
+    // Vercel treats an address with a trailing slash as a different one, and the app links to "/notse/".
+    for (const old of ["/notse", "/notse/(.*)"]) expect(to[old], old).toBe("/tangleglass");
+    for (const old of ["/projects/notse", "/projects/notse/"]) expect(to[old], old).toBe("/projects/tangleglass");
     expect(gridProjects.find((p) => p.slug === "tangleglass").link).toBe("/tangleglass");
   });
 });
