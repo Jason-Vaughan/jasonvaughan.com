@@ -1,13 +1,23 @@
 {
   "redirects": [
     {
+      "source": "/tangleglass",
+      "destination": "https://glass.tangleclaw.com/",
+      "permanent": false
+    },
+    {
+      "source": "/tangleglass/(.*)",
+      "destination": "https://glass.tangleclaw.com/",
+      "permanent": false
+    },
+    {
       "source": "/notse",
-      "destination": "/tangleglass",
+      "destination": "https://glass.tangleclaw.com/",
       "permanent": true
     },
     {
       "source": "/notse/(.*)",
-      "destination": "/tangleglass",
+      "destination": "https://glass.tangleclaw.com/",
       "permanent": true
     },
     {

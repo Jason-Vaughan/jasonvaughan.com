@@ -155,7 +155,7 @@ export const gridProjects = [
     title: "TangleGlass",
     image: tangleglassLogo,
     blurb: "TelePrompter application for broadcast and live event production. A Windows helper follows the live PowerPoint; the Mac app shows the prompter. Built from inside the workflow it serves. Coming soon.",
-    link: "/tangleglass",
+    link: "https://glass.tangleclaw.com/",
     linkLabel: "Take a look",
     tags: ["Electron", "PowerPoint COM", "WebSockets", "Broadcast"],
     accent: "#43c78a",
