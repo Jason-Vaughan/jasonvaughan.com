@@ -1,7 +1,7 @@
 {
   "username": "Jason-Vaughan",
-  "weeklyCommits": 1523,
-  "totalContributionsYear": 20638,
+  "weeklyCommits": 1809,
+  "totalContributionsYear": 20974,
   "totalForks": 25,
   "totalStars": 35,
   "repoBreakdown": {
@@ -208,49 +208,14 @@
     "TangleArk": {
       "forks": 0,
       "stars": 1
+    },
+    "TangleClaw-Website": {
+      "forks": 0,
+      "stars": 0
     }
   },
-  "updatedAt": "2026-12-27T02:59:07.729Z",
+  "updatedAt": "2026-12-28T03:32:08.636Z",
   "weeks": [
-    {
-      "contributionDays": [
-        {
-          "date": "2025-12-21",
-          "contributionCount": 0,
-          "color": "#ebedf0"
-        },
-        {
-          "date": "2025-12-22",
-          "contributionCount": 0,
-          "color": "#ebedf0"
-        },
-        {
-          "date": "2025-12-23",
-          "contributionCount": 19,
-          "color": "#9be9a8"
-        },
-        {
-          "date": "2025-12-24",
-          "contributionCount": 58,
-          "color": "#9be9a8"
-        },
-        {
-          "date": "2025-12-25",
-          "contributionCount": 11,
-          "color": "#9be9a8"
-        },
-        {
-          "date": "2025-12-26",
-          "contributionCount": 8,
-          "color": "#9be9a8"
-        },
-        {
-          "date": "2025-12-27",
-          "contributionCount": 0,
-          "color": "#ebedf0"
-        }
-      ]
-    },
     {
       "contributionDays": [
         {
@@ -286,7 +251,7 @@
         {
           "date": "2026-01-03",
           "contributionCount": 68,
-          "color": "#40c463"
+          "color": "#9be9a8"
         }
       ]
     },
@@ -958,7 +923,7 @@
         {
           "date": "2026-05-03",
           "contributionCount": 75,
-          "color": "#40c463"
+          "color": "#9be9a8"
         },
         {
           "date": "2026-05-04",
@@ -973,7 +938,7 @@
         {
           "date": "2026-05-06",
           "contributionCount": 69,
-          "color": "#40c463"
+          "color": "#9be9a8"
         },
         {
           "date": "2026-05-07",
@@ -1202,7 +1167,7 @@
         {
           "date": "2026-06-16",
           "contributionCount": 227,
-          "color": "#216e39"
+          "color": "#30a14e"
         },
         {
           "date": "2026-06-17",
@@ -1314,7 +1279,7 @@
         {
           "date": "2026-07-06",
           "contributionCount": 73,
-          "color": "#40c463"
+          "color": "#9be9a8"
         },
         {
           "date": "2026-07-07",
@@ -1451,12 +1416,12 @@
         {
           "date": "2026-07-31",
           "contributionCount": 154,
-          "color": "#30a14e"
+          "color": "#40c463"
         },
         {
           "date": "2026-08-01",
           "contributionCount": 210,
-          "color": "#216e39"
+          "color": "#30a14e"
         }
       ]
     },
@@ -1470,7 +1435,7 @@
         {
           "date": "2026-08-03",
           "contributionCount": 70,
-          "color": "#40c463"
+          "color": "#9be9a8"
         },
         {
           "date": "2026-08-04",
@@ -1534,7 +1499,7 @@
         {
           "date": "2026-08-15",
           "contributionCount": 139,
-          "color": "#30a14e"
+          "color": "#40c463"
         }
       ]
     },
@@ -1543,7 +1508,7 @@
         {
           "date": "2026-08-16",
           "contributionCount": 145,
-          "color": "#30a14e"
+          "color": "#40c463"
         },
         {
           "date": "2026-08-17",
@@ -1660,7 +1625,7 @@
         {
           "date": "2026-09-06",
           "contributionCount": 144,
-          "color": "#30a14e"
+          "color": "#40c463"
         },
         {
           "date": "2026-09-07",
@@ -1690,7 +1655,7 @@
         {
           "date": "2026-09-12",
           "contributionCount": 136,
-          "color": "#30a14e"
+          "color": "#40c463"
         }
       ]
     },
@@ -1719,7 +1684,7 @@
         {
           "date": "2026-09-17",
           "contributionCount": 71,
-          "color": "#40c463"
+          "color": "#9be9a8"
         },
         {
           "date": "2026-09-18",
@@ -1728,7 +1693,7 @@
         },
         {
           "date": "2026-09-19",
-          "contributionCount": 87,
+          "contributionCount": 94,
           "color": "#40c463"
         }
       ]
@@ -1737,7 +1702,7 @@
       "contributionDays": [
         {
           "date": "2026-09-20",
-          "contributionCount": 89,
+          "contributionCount": 97,
           "color": "#40c463"
         },
         {
@@ -1747,8 +1712,8 @@
         },
         {
           "date": "2026-09-22",
-          "contributionCount": 74,
-          "color": "#40c463"
+          "contributionCount": 75,
+          "color": "#9be9a8"
         },
         {
           "date": "2026-09-23",
@@ -1768,7 +1733,7 @@
         {
           "date": "2026-09-26",
           "contributionCount": 143,
-          "color": "#30a14e"
+          "color": "#40c463"
         }
       ]
     },
@@ -1820,7 +1785,7 @@
         },
         {
           "date": "2026-10-05",
-          "contributionCount": 77,
+          "contributionCount": 78,
           "color": "#40c463"
         },
         {
@@ -1909,12 +1874,12 @@
         {
           "date": "2026-10-21",
           "contributionCount": 72,
-          "color": "#40c463"
+          "color": "#9be9a8"
         },
         {
           "date": "2026-10-22",
           "contributionCount": 76,
-          "color": "#40c463"
+          "color": "#9be9a8"
         },
         {
           "date": "2026-10-23",
@@ -1923,7 +1888,7 @@
         },
         {
           "date": "2026-10-24",
-          "contributionCount": 65,
+          "contributionCount": 66,
           "color": "#9be9a8"
         }
       ]
@@ -1943,7 +1908,7 @@
         {
           "date": "2026-10-27",
           "contributionCount": 219,
-          "color": "#216e39"
+          "color": "#30a14e"
         },
         {
           "date": "2026-10-28",
@@ -1953,7 +1918,7 @@
         {
           "date": "2026-10-29",
           "contributionCount": 142,
-          "color": "#30a14e"
+          "color": "#40c463"
         },
         {
           "date": "2026-10-30",
@@ -1963,7 +1928,7 @@
         {
           "date": "2026-10-31",
           "contributionCount": 137,
-          "color": "#30a14e"
+          "color": "#40c463"
         }
       ]
     },
@@ -1977,7 +1942,7 @@
         {
           "date": "2026-11-02",
           "contributionCount": 136,
-          "color": "#30a14e"
+          "color": "#40c463"
         },
         {
           "date": "2026-11-03",
@@ -1987,7 +1952,7 @@
         {
           "date": "2026-11-04",
           "contributionCount": 149,
-          "color": "#30a14e"
+          "color": "#40c463"
         },
         {
           "date": "2026-11-05",
@@ -1997,7 +1962,7 @@
         {
           "date": "2026-11-06",
           "contributionCount": 139,
-          "color": "#30a14e"
+          "color": "#40c463"
         },
         {
           "date": "2026-11-07",
@@ -2015,7 +1980,7 @@
         },
         {
           "date": "2026-11-09",
-          "contributionCount": 45,
+          "contributionCount": 46,
           "color": "#9be9a8"
         },
         {
@@ -2089,11 +2054,11 @@
         {
           "date": "2026-11-22",
           "contributionCount": 145,
-          "color": "#30a14e"
+          "color": "#40c463"
         },
         {
           "date": "2026-11-23",
-          "contributionCount": 132,
+          "contributionCount": 133,
           "color": "#40c463"
         },
         {
@@ -2108,8 +2073,8 @@
         },
         {
           "date": "2026-11-26",
-          "contributionCount": 136,
-          "color": "#30a14e"
+          "contributionCount": 138,
+          "color": "#40c463"
         },
         {
           "date": "2026-11-27",
@@ -2118,7 +2083,7 @@
         },
         {
           "date": "2026-11-28",
-          "contributionCount": 113,
+          "contributionCount": 114,
           "color": "#40c463"
         }
       ]
@@ -2133,12 +2098,12 @@
         {
           "date": "2026-11-30",
           "contributionCount": 150,
-          "color": "#30a14e"
+          "color": "#40c463"
         },
         {
           "date": "2026-12-01",
           "contributionCount": 76,
-          "color": "#40c463"
+          "color": "#9be9a8"
         },
         {
           "date": "2026-12-02",
@@ -2191,13 +2156,13 @@
         },
         {
           "date": "2026-12-11",
-          "contributionCount": 134,
+          "contributionCount": 136,
           "color": "#40c463"
         },
         {
           "date": "2026-12-12",
           "contributionCount": 73,
-          "color": "#40c463"
+          "color": "#9be9a8"
         }
       ]
     },
@@ -2259,23 +2224,32 @@
         },
         {
           "date": "2026-12-23",
-          "contributionCount": 246,
+          "contributionCount": 256,
           "color": "#216e39"
         },
         {
           "date": "2026-12-24",
-          "contributionCount": 400,
+          "contributionCount": 411,
           "color": "#216e39"
         },
         {
           "date": "2026-12-25",
-          "contributionCount": 426,
+          "contributionCount": 489,
           "color": "#216e39"
         },
         {
           "date": "2026-12-26",
-          "contributionCount": 251,
+          "contributionCount": 375,
           "color": "#216e39"
+        }
+      ]
+    },
+    {
+      "contributionDays": [
+        {
+          "date": "2026-12-27",
+          "contributionCount": 103,
+          "color": "#40c463"
         }
       ]
     }
