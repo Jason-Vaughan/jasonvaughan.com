@@ -1,14 +1,44 @@
 {
   "redirects": [
     {
-      "source": "/notse/:path*",
-      "destination": "/tangleglass",
+      "source": "/tangleglass",
+      "destination": "https://glass.tangleclaw.com/",
+      "permanent": false
+    },
+    {
+      "source": "/tangleglass/(.*)",
+      "destination": "https://glass.tangleclaw.com/",
+      "permanent": false
+    },
+    {
+      "source": "/notse",
+      "destination": "https://glass.tangleclaw.com/",
+      "permanent": true
+    },
+    {
+      "source": "/notse/(.*)",
+      "destination": "https://glass.tangleclaw.com/",
       "permanent": true
     },
     {
       "source": "/projects/notse",
-      "destination": "/projects/tangleglass",
+      "destination": "https://glass.tangleclaw.com/",
       "permanent": true
+    },
+    {
+      "source": "/projects/notse/",
+      "destination": "https://glass.tangleclaw.com/",
+      "permanent": true
+    },
+    {
+      "source": "/projects/tangleglass",
+      "destination": "https://glass.tangleclaw.com/",
+      "permanent": false
+    },
+    {
+      "source": "/projects/tangleglass/",
+      "destination": "https://glass.tangleclaw.com/",
+      "permanent": false
     }
   ],
   "rewrites": [

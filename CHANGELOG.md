@@ -5,10 +5,11 @@ All notable changes to JasonVaughanComPortfolio are documented in this file.
 ## [Unreleased]
 
 ### Changed
-- **Notse is becoming TangleGlass** — `/tangleglass` is a coming-soon page with a 3D teleprompter visitors can spin and zoom. It replaces the Notse page and its download, quick start and license sections. `/notse` and `/projects/notse` redirect to the new addresses, and the project card uses the new name and logo.
+- **Notse is now TangleGlass, with its own site** — `/tangleglass`, `/notse` and their project pages forward to https://glass.tangleclaw.com , a 3D teleprompter visitors can play with. The Notse page and its download, quick start and license sections are gone. The project card, the OpenAI page and the chat assistant use the new name and link there.
 - **Test dates on evaluated models** — Each row of the Monad-1 card's "AI Models Evaluated" list now shows the date the model was tested. The list order comes from Monad-1, newest first.
 
 ### Fixed
+- **Old Notse address with a trailing slash** — `/notse/` now forwards too. It opened the main site instead, and the app links to that form.
 - **Evaluated date a day early** — The model pop-up showed the day before the real test date to visitors west of UTC. Both places now use `formatCalendarDate` in `src/utils/format.js`.
 
 ## [0.6.1] - 2026-12-09

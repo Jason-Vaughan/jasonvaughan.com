@@ -16,7 +16,6 @@ const routes = [
   "/projects/tanglebrain",
   "/projects/cierre-sensei",
   "/projects/scrapegoat",
-  "/projects/tangleglass",
   "/projects/clawbridge"
 ];
 

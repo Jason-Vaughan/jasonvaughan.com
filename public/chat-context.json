@@ -25,10 +25,10 @@
       "github": "https://github.com/Jason-Vaughan/TangleBrain",
       "license": "Open Source (MIT)"
     },
-    "notse": {
-      "name": "Notse",
-      "description": "Networked teleprompter for broadcast and live event production, connecting Windows/macOS over WebSockets.",
-      "github": "https://github.com/Jason-Vaughan/notse-releases",
+    "tangleglass": {
+      "name": "TangleGlass",
+      "description": "Teleprompter for broadcast and live event production. Built because graphics operators were scrolling speaker notes inside PowerPoint, where one wrong move skips a slide in front of the room. It pulls the notes out of the live PowerPoint into a real prompter that follows the slides. A Mac app and a Windows helper talk over the network. Coming soon at glass.tangleclaw.com.",
+      "website": "https://glass.tangleclaw.com/",
       "license": "Commercial / Closed Source"
     },
     "scrapegoat": {
