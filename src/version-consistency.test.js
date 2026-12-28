@@ -21,9 +21,8 @@ function htmlFiles(dir) {
  * Guards the version-display invariant: every surface that shows a project
  * version must source it from the centralized manifest's `versions` block
  * (daily-synced from `releases/latest`), never a hardcoded literal. Hardcoded
- * versions silently drift — the /notse page sat at v0.5.12 while the card
- * showed the live v0.5.20. With every surface reading the one source, the card,
- * the sub-page, and "latest on git" stay in lockstep by construction.
+ * versions silently drift. With every surface reading the one source, the cards
+ * and "latest on git" stay in lockstep by construction.
  */
 describe("version display is single-sourced (no drift)", () => {
   it("no static page under public/ hardcodes a version literal (vX.Y.Z)", () => {
@@ -35,15 +34,8 @@ describe("version display is single-sourced (no drift)", () => {
       }
     }
     // A hit means a page baked in a version that will drift. Source it from the
-    // manifest instead (see public/notse/index.html's .notse-version pattern).
+    // manifest instead (see how src/components/Projects.jsx reads it).
     expect(offenders).toEqual([]);
-  });
-
-  it("the /notse sub-page reads its version from the manifest", () => {
-    const html = readFileSync(join(ROOT, "public/notse/index.html"), "utf8");
-    expect(html).toContain("notse-version");      // the element(s) the script fills
-    expect(html).toContain("versions.notse");     // reads the manifest field
-    expect(html).toContain("_collect-meta.json"); // from the centralized manifest
   });
 
   it("the Projects card sources versions from the manifest, not per-visitor GitHub", () => {

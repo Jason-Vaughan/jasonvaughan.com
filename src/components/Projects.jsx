@@ -42,14 +42,13 @@ export default function Projects() {
   const [statsBySlug, setStatsBySlug] = useState({});
   // Release-tag versions per project, keyed by slug. Sourced from the centralized
   // manifest's `versions` block (daily-synced server-side from releases/latest —
-  // latest STABLE tag, no pre-releases), NOT a per-visitor GitHub fetch. The grid
-  // cards and the static /notse page both read this one block, so they can't drift
-  // from each other. (Featured*/Pipeline hero cards still version via the live
+  // latest STABLE tag, no pre-releases), NOT a per-visitor GitHub fetch.
+  // (Featured*/Pipeline hero cards still version via the live
   // useGitHubLatestRelease hook — a separate path, not unified here.) Set in the
   // manifest effect below; missing/null keys render no chip (graceful no-op).
   const [versionsBySlug, setVersionsBySlug] = useState({});
-  // Latest-release download assets per slug, from manifest.downloads (e.g. notse's
-  // .dmg + .exe). Rendered as direct-download pills; absent for projects with no
+  // Latest-release download assets per slug, from manifest.downloads (a .dmg and
+  // an .exe). Rendered as direct-download pills; absent for projects with no
   // release assets. Same single-source pattern as versionsBySlug.
   const [downloadsBySlug, setDownloadsBySlug] = useState({});
 

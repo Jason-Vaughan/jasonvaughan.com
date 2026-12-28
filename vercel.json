@@ -1,4 +1,16 @@
 {
+  "redirects": [
+    {
+      "source": "/notse/:path*",
+      "destination": "/tangleglass",
+      "permanent": true
+    },
+    {
+      "source": "/projects/notse",
+      "destination": "/projects/tangleglass",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/openai",
